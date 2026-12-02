@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Force desktop layout on phones/small tablets: lay the page out at 1280px and let the browser scale it to fit the screen.
+      (function () {
+        var sw = Math.min(window.screen.width, window.screen.height);
+        if (sw < 1024) {
+          document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+        }
+      })();
+    </script>
+    <meta name="theme-color" content="#020617" />
+    <meta name="description" content="Rithul J Roopesh - Software Engineering portfolio focused on backend development, cloud infrastructure, AWS monitoring, AI, and modern web experiences." />
+    <meta property="og:title" content="Rithul J Roopesh | Software Engineer Portfolio" />
+    <meta property="og:description" content="Flashy animated portfolio built with React, TypeScript, Tailwind, Motion, and an interactive chatbot." />
+    <meta property="og:type" content="website" />
+    <title>Rithul J Roopesh | Software Engineer Portfolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&family=Sora:wght@600;700;800&family=Cinzel+Decorative:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-title: "Sora", "Poppins", sans-serif;
+  --font-quote: "Algerian", "Cinzel Decorative", serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#020617] text-slate-400 font-sans antialiased overflow-x-hidden leading-relaxed;
+
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+
+    background-size: 70px 70px;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    @apply font-display text-white;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Labels, nav links and buttons: readable medium weight unless a class overrides it */
+  .uppercase {
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+
+  .glass-card {
+    @apply bg-white/[0.03]
+    border border-white/[0.06]
+    backdrop-blur-2xl
+    transition-all duration-500;
+
+    box-shadow:
+      0 0 40px rgba(16,185,129,0.08),
+      inset 0 0 20px rgba(255,255,255,0.02);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+
+    background-image: linear-gradient(
+      to bottom right,
+      #ffffff,
+      #d1fae5,
+      #10b981
+    );
+  }
+
+  .icon-btn {
+    @apply w-12 h-12 rounded-full
+    border border-white/10
+    bg-white/[0.03]
+    flex items-center justify-center
+    text-slate-300
+    hover:text-emerald-400
+    hover:border-emerald-400/30
+    hover:bg-emerald-400/5
+    transition-all duration-500;
+  }
+
+  .aura-bg {
+    @apply absolute rounded-full blur-[120px] opacity-30 -z-10;
+  }
+
+  .floating-animation {
+    animation: floating 6s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .rotate-slow {
+    animation: rotateSlow 18s linear infinite;
+  }
+
+  @keyframes floating {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0% {
+      box-shadow: 0 0 0 rgba(16,185,129,0.2);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(16,185,129,0.3);
+    }
+    100% {
+      box-shadow: 0 0 0 rgba(16,185,129,0.2);
+    }
+  }
+
+  @keyframes rotateSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+
+    opacity: 0.025;
+  }
+}
